@@ -1,2 +1,38 @@
-# aghmarket
-在对话里逛社区插件目录：按关键词或分类找到插件、看清它做什么，再拿宿主自己的安装命令装好并验证。只读目录，不擅自安装。 · Browse the curated community plugin catalog from chat: find a plugin, read what it does, then install it with the host's own package manager and verify it loaded.
+<p align="center">
+  <img src="assets/logo.svg" width="96" alt="plugin market logo">
+</p>
+
+# 插件市场（社区插件目录）
+
+在对话里逛社区插件目录：搜到合适的插件、看清它做什么，再拿安装命令装好并验证。全部只读——插件不会替你下载或启用任何东西。
+
+## 它做什么
+
+注册一份 `plugin-market` 技能，覆盖三件事：
+
+1. 用关键词或分类在公开目录里找插件（`plugins.json`，必要时配合 `readmes.json`）。
+2. 打开单个条目，读中英文说明、仓库、npm 包、版本与热度。
+3. 给出确切的安装命令 `agh plugins add <包名>`，装完用 `agh plugins list` 确认真的加载了。
+
+目录每次现场读取 `https://awesome-dsh-plugin.com/plugins.json`，不内置快照，因为对每天都在增长的目录来说，旧快照给的是错的答案。
+
+## 安装
+
+技能只打印命令，是否执行由你决定：
+
+```sh
+agh plugins add <包名>
+agh plugins list   # 装完确认真的一行在、且已启用
+```
+
+## 出错时
+
+- 目录站打不开、超时或返回非 JSON：技能会说明是哪一个环节失败、大概原因和下一步（重试 / 检查代理 / 直接看条目仓库），不会编一条结果出来。
+- 搜索无结果：会告诉你目录是否为空的判断依据，并建议换更短的关键词或按分类浏览。
+- 条目没有 npm 包：只能按仓库 README 安装，技能会直接给出仓库地址。
+
+## 与上游的关系
+
+本包由上游 1.88.4（MIT）的可视化插件市场转换而来。上游是某个特定宿主里的界面插件：它往宿主自带的 Web 服务器挂 HTTP 路由、注入前端界面、写 profile 状态并开关宿主插件。这些都不属于社区插件的表面，因此这里保留可以独立成立的部分——公开目录的检索与条目阅读，以及从条目到「装好并验证」的步骤——并把安装交回宿主的包管理器。目录的 URL、字段名与条目语义保持不变。
+
+上游作者与贡献者的版权声明见 [LICENSE](LICENSE)。
